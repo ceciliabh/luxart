@@ -1,6 +1,6 @@
 """Application-level exception type mapped by centralized handlers."""
 
-from typing import Any
+from pydantic import JsonValue
 
 
 class AppException(Exception):
@@ -9,7 +9,7 @@ class AppException(Exception):
         status_code: int,
         code: str,
         message: str,
-        details: Any | None = None,
+        details: JsonValue | None = None,
     ) -> None:
         super().__init__(message)
         self.status_code = status_code
