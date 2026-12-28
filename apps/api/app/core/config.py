@@ -41,7 +41,10 @@ class Settings(BaseSettings):
                 self.secret_key.get_secret_value(),
                 self.jwt_secret_key.get_secret_value(),
             )
-            if any(value.startswith("local-only-") or len(value) < 32 for value in values):
+            if (
+                any(value.startswith("local-only-") or len(value) < 32 for value in values)
+                or values[0] == values[1]
+            ):
                 raise ValueError("Production requires distinct, non-placeholder secrets.")
             if not self.allowed_origins or "*" in self.allowed_origins:
                 raise ValueError("Production requires explicit CORS_ORIGINS.")
