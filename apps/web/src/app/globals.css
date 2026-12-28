@@ -1,8 +1,7 @@
 @import "tailwindcss";
-
-:root {
-  color-scheme: light dark;
-}
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fashion-saas/ui/globals.css";
 
 html {
   min-height: 100%;
@@ -10,5 +9,4 @@ html {
 
 body {
   min-height: 100%;
-  font-family: Arial, Helvetica, sans-serif;
 }
