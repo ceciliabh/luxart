@@ -1,0 +1,18 @@
+{
+  "name": "fashion-saas",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": ">=22.0.0" },
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:web": "npm run dev --workspace @fashion-saas/web",
+    "build:web": "npm run build --workspace @fashion-saas/web",
+    "start:web": "npm run start --workspace @fashion-saas/web",
+    "lint:web": "npm run lint --workspace @fashion-saas/web",
+    "typecheck:web": "npm run typecheck --workspace @fashion-saas/web",
+    "dev:api": "python -m uvicorn app.main:app --reload --app-dir apps/api",
+    "start:api": "python -m uvicorn app.main:app --app-dir apps/api",
+    "lint:api": "python -m ruff check apps/api/app",
+    "test:api": "python -m pytest apps/api"
+  }
+}

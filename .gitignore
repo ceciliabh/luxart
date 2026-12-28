@@ -1,0 +1,31 @@
+# JavaScript
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Local services
+infrastructure/postgres-data/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
