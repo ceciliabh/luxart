@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -32,6 +32,20 @@ class Settings(BaseSettings):
     def allowed_origins(self) -> list[str]:
         """Return comma-separated CORS origins without empty entries."""
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @model_validator(mode="after")
+    def validate_production_secrets(self) -> "Settings":
+        """Reject local placeholder secrets and wildcard CORS in production."""
+        if self.environment == "production":
+            values = (
+                self.secret_key.get_secret_value(),
+                self.jwt_secret_key.get_secret_value(),
+            )
+            if any(value.startswith("local-only-") or len(value) < 32 for value in values):
+                raise ValueError("Production requires distinct, non-placeholder secrets.")
+            if not self.allowed_origins or "*" in self.allowed_origins:
+                raise ValueError("Production requires explicit CORS_ORIGINS.")
+        return self
 
 
 @lru_cache(maxsize=1)
