@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import "./globals.css";
-import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   title: "Fashion SaaS",
   description: "Infraestructura SaaS multi-tenant para tiendas independientes de moda.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es" className={cn("h-full antialiased", "font-sans", geist.variable)}>
+    <html lang="es" className="h-full antialiased">
       <body className="min-h-full">{children}</body>
     </html>
   );

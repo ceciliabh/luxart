@@ -17,7 +17,9 @@ npm install
 npm run dev:web
 npm run build:web
 npm run lint:web
+npm run lint:ui
 npm run typecheck:web
+npm run typecheck:ui
 npm run dev:api
 npm run lint:api
 python -m pytest apps/api

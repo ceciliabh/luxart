@@ -56,7 +56,9 @@ Todavía no hay revisiones ni tablas de negocio. La migración inicial se genera
 ```powershell
 npm run build:web
 npm run lint:web
+npm run lint:ui
 npm run typecheck:web
+npm run typecheck:ui
 npm run lint:api
 python -m pytest apps/api
 ```
