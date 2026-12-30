@@ -1,13 +1,13 @@
 # Sistema visual
 
-## Base
+La tienda utiliza Tailwind CSS v4 y componentes propios sobre el App Router de Next.js. `packages/ui` conserva los estilos y piezas que pueden compartirse entre aplicaciones.
 
-La aplicación utiliza Tailwind CSS v4 y shadcn/ui con su configuración en `apps/web/components.json`. Los componentes se incorporarán a la app web cuando se definan flujos concretos; `packages/ui` reserva el espacio para componentes compartidos entre apps.
+## Dirección visual actual
 
-## Criterios
+- Paleta de tienda: ivory `#F7F3EC`, sand `#E7DCCB`, taupe `#A68F78`, cocoa `#6B5142`, espresso `#2F2925` y olive `#77745C`.
+- Encabezados editoriales con serif; navegación y texto de interfaz con sans-serif.
+- Fotografía natural como protagonista, fondos cálidos y bordes discretos.
+- Navegación adaptable, controles con foco visible y movimiento reducido cuando así se solicita en el sistema.
+- El nombre comercial se configura con `NEXT_PUBLIC_STORE_NAME`, con `YOUR BRAND` como valor inicial.
 
-- Mantener una jerarquía tipográfica clara, estados accesibles y navegación adaptable.
-- Usar tokens semánticos de color y evitar valores de marca incrustados en cada componente.
-- Lucide React es la biblioteca de iconos.
-- La marca final, tipografías, paleta, densidad de tablas y temas por tienda están pendientes de decisión de producto.
-- No duplicar una interfaz completa en la portada inicial; solo identifica el proyecto.
+Los productos actuales son datos de muestra. Catálogo, inventario real, carrito, checkout y administración se incorporarán en fases separadas.

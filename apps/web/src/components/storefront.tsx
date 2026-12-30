@@ -24,7 +24,7 @@ export function StoreHeader() {
           ))}
         </nav>
         <div className="header-actions">
-          <Link className="search-link" href="/coleccion" aria-label="Buscar en la colección">
+          <Link className="search-link" href="/coleccion#catalogo" aria-label="Buscar productos">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" /><path d="m15.5 15.5 4.3 4.3" /></svg>
             <span>Buscar</span>
           </Link>
