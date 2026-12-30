@@ -1,19 +1,25 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { StoreFooter, StoreHeader } from "@/components/storefront";
+import { storeConfig } from "@/lib/store-config";
 import "./globals.css";
-import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
-  title: "Fashion SaaS",
-  description: "Infraestructura SaaS multi-tenant para tiendas independientes de moda.",
+  title: {
+    default: `${storeConfig.brandName} — Moda esencial`,
+    template: `%s — ${storeConfig.brandName}`,
+  },
+  description: "Ropa, calzado y accesorios de estilo natural, contemporáneo y atemporal.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es" className={cn("h-full antialiased", "font-sans", geist.variable)}>
-      <body className="min-h-full">{children}</body>
+    <html lang="es" className="h-full antialiased">
+      <body className="min-h-full">
+        <StoreHeader />
+        {children}
+        <StoreFooter />
+      </body>
     </html>
   );
 }

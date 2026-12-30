@@ -1,5 +1,9 @@
 # Organización de rutas
 
-Los grupos de rutas de App Router quedan reservados para autenticación, administración de plataforma,
-administración de tienda y escaparate público. Se incorporarán rutas cuando se definan sus flujos;
-por ahora la única página funcional es la portada de Fashion SaaS.
+El storefront público vive en el App Router:
+
+- `page.tsx`: inicio editorial.
+- `coleccion/page.tsx`: catálogo con filtros.
+- `producto/[slug]/page.tsx`: detalle de producto.
+
+Los grupos de rutas para autenticación, administración de plataforma y administración de tienda quedan reservados para fases posteriores.

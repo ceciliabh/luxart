@@ -9,10 +9,12 @@
     "build:web": "npm run build --workspace @fashion-saas/web",
     "start:web": "npm run start --workspace @fashion-saas/web",
     "lint:web": "npm run lint --workspace @fashion-saas/web",
+    "lint:ui": "npm run lint --workspace @fashion-saas/ui",
     "typecheck:web": "npm run typecheck --workspace @fashion-saas/web",
+    "typecheck:ui": "npm run typecheck --workspace @fashion-saas/ui",
     "dev:api": "python -m uvicorn app.main:app --reload --app-dir apps/api",
     "start:api": "python -m uvicorn app.main:app --app-dir apps/api",
-    "lint:api": "python -m ruff check apps/api/app",
+    "lint:api": "python -m ruff check apps/api/app apps/api/tests",
     "test:api": "python -m pytest apps/api"
   }
 }
